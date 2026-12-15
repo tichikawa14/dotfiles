@@ -1,6 +1,6 @@
 ---
 name: gpt-review
-description: "今回の変更を Astra 6.2（codex / gpt-6.2-astra）に T3 delegate_task で独立・敵対的にクロスレビューさせる。"
+description: "今回の変更を Astra 6.3（codex / gpt-6.3-astra）に T3 delegate_task で独立・敵対的にクロスレビューさせる。"
 disable-model-invocation: true
 ---
 
@@ -23,7 +23,7 @@ disable-model-invocation: true
 
 `delegate_task` を次の設定で呼ぶ。
 
-- target: providerInstanceId=`codex`, model=`gpt-6.2-astra`, options: reasoningEffort=`high`
+- target: providerInstanceId=`codex`, model=`gpt-6.3-astra`, options: reasoningEffort=`medium`
 - role=`review`, mode=`async`, title=`Astra レビュー: <変更の要約>`
 - clientRequestId: ラウンドごとに新しい値（同じラウンドのリトライでは同じ値）
 
