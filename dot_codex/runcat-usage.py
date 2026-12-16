@@ -4,7 +4,6 @@
 import base64
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -100,21 +99,6 @@ def fetch_usage(token, account_id):
     return json.loads(response)
 
 
-def configured_model():
-    # /usr/bin/python3 は 3.9 で tomllib が無いため、先頭テーブルより前の model 行だけを読む。
-    try:
-        config = (CODEX_HOME / "config.toml").read_text(encoding="utf-8")
-    except OSError:
-        return None
-    for line in config.splitlines():
-        if line.lstrip().startswith("["):
-            return None
-        match = re.match(r'\s*model\s*=\s*"([^"]+)"', line)
-        if match:
-            return match.group(1)
-    return None
-
-
 def rate_limit_metrics(usage):
     rate_limit = usage.get("rate_limit") or {}
     metrics = []
@@ -137,12 +121,10 @@ def write_snapshot(usage):
         # 形式が変わって黙って止まると気付けないため、ログに残す。
         print("RunCat Codex usage: rate_limit が見つかりません", file=sys.stderr)
         return
-    metrics = [{"title": "Model", "formattedValue": configured_model() or "Codex"}]
-    metrics.extend(rate_metrics)
     snapshot = {
         "title": "Codex",
         "symbol": "camera.aperture",
-        "metrics": metrics,
+        "metrics": rate_metrics,
         "lastUpdatedDate": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "metricsBarValue": rate_metrics[0]["formattedValue"],
     }
