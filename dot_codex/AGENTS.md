@@ -32,6 +32,14 @@ yomiyasu で推敲するときは、読みやすさを優先して改行と段�
 
 macOS Keychain を使う環境でサンドボックス内の `gh auth status` が失敗した場合は、ホスト環境で同じコマンドを読み取り専用で再実行して判定してください。ホストで成功すれば既存の認証で続行し、失敗すれば再認証を案内してください。
 
+## GitHub への画像の添付
+
+issue・PR の本文やコメントに画像や動画を貼るときは、ユーザーに手で貼るよう頼まず、GitHub CLI の `--attach` でアップロードしてください（`gh pr edit` / `gh pr create` / `gh pr comment` / `gh issue create` / `gh issue edit` / `gh issue comment`）。本文に `![代替テキスト](./image.png)` と書いて同じファイルを `--attach` で渡すと、その参照がアップロード後の URL に置き換わります。
+
+```bash
+gh pr edit 123 --body-file body.md --attach ./image.png
+```
+
 ## Worktree
 
 - 通常は今の checkout で作業してください。ブランチ切り替えや作業開始に確認は不要です。
