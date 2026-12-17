@@ -40,6 +40,10 @@ issue・PR の本文やコメントに画像や動画を貼るときは、ユー
 gh pr edit 123 --body-file body.md --attach ./image.png
 ```
 
+## PR の Assignee
+
+PR を作ったら、`gh pr edit <番号> --add-assignee @me` で自分を Assignee にしてください。
+
 ## Worktree
 
 - 通常は今の checkout で作業してください。ブランチ切り替えや作業開始に確認は不要です。
