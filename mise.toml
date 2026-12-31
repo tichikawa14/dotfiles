@@ -27,6 +27,7 @@ min_version = "2026.8.2"
 "mas:539883307" = "latest" # LINE
 "mas:1176895641" = "latest" # Spark
 "mas:6757801838" = "latest" # RunCat Neo
+"mas:937984704" = "latest" # Amphetamine
 
 [dotfiles]
 "~/.agents/skills/yomiyasu" = { source = "dot_agents/skills/yomiyasu", mode = "symlink" }
