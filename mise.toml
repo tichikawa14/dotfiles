@@ -58,7 +58,6 @@ min_version = "2026.8.2"
 "NSGlobalDomain" = { AppleInterfaceStyle = "Dark", AppleMenuBarVisibleInFullscreen = true, AppleShowAllExtensions = true, AppleShowScrollBars = "WhenScrolling", AppleWindowTabbingMode = "always", KeyRepeat = 2, InitialKeyRepeat = 15, AppleKeyboardUIMode = 3, NSAutomaticCapitalizationEnabled = false, NSAutomaticSpellingCorrectionEnabled = false, "com.apple.keyboard.fnState" = true, "com.apple.sound.beep.sound" = "/Users/ichikawa/Library/Sounds/codex-notification.wav", "com.apple.sound.beep.volume" = 1.0, "com.apple.trackpad.scaling" = "3", "com.apple.swipescrolldirection" = true, "com.apple.mouse.scaling" = "3", "com.apple.scrollwheel.scaling" = "5" }
 "com.apple.Finder" = { AppleShowAllFiles = true }
 "com.apple.finder" = { FXPreferredViewStyle = "Nlsv", FXRemoveOldTrashItems = true, ShowExternalHardDrivesOnDesktop = true, ShowPathbar = true, ShowRemovableMediaOnDesktop = true, WarnOnEmptyTrash = false }
-"com.apple.appleseed.FeedbackAssistant" = { Autogather = false }
 "com.apple.CrashReporter" = { DialogType = "none" }
 "com.apple.desktopservices" = { DSDontWriteNetworkStores = true, DSDontWriteUSBStores = true }
 "com.apple.menuextra.battery" = { ShowPercent = "YES" }
