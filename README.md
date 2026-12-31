@@ -120,6 +120,35 @@ rm ~/Library/LaunchAgents/local.runcat.codex-usage.plist
 - [ ] システム設定 > 一般 > ソフトウェアアップデート > 自動アップデートをオフにする
 - [ ] `~/Downloads/スクリーンショット`を作成し、`Shift+Command+5` > オプション > 保存先に指定する
 
+### 毎朝のスリープ解除と日中のスリープ防止
+
+- [ ] macOSで毎朝5時にスリープを解除する。既存の繰り返し予約は上書きされるため、実行前に `pmset -g sched` で確認する。
+
+  ```sh
+  sudo pmset repeat wake MTWRFSU 05:00:00
+  pmset -g sched
+  ```
+
+- [ ] 出力に `wake at 5:00AM every day` があることを確認する。
+- [ ] Amphetamineの「一般」で「ログイン時にAmphetamineを起動」をオンにする。
+- [ ] 「トリガー」で全曜日の5:00〜23:00をスケジュールに設定し、「ディスプレイのスリープを許可」にチェックを入れる。トリガー機能と作成したトリガーの両方をオンにする。
+- [ ] 蓋を閉じたまま使う場合は、トリガーの「ディスプレイを閉じたとき、システムのスリープを許可」をオフにする。
+- [ ] Apple Silicon Macで蓋を閉じたまま電源を抜き差しする場合は、Amphetamineの案内に従ってPower Protectを導入する。導入すると、管理者グループのユーザーは以下の2コマンドをパスワードなしで実行できる。
+- [ ] 次のコマンドで両方の権限を確認する。`sudo -ll` は権限を表示するだけで、スリープ設定は変更しない。
+
+  ```sh
+  sudo -ll /usr/bin/pmset -a disablesleep 1
+  sudo -ll /usr/bin/pmset -a disablesleep 0
+  ```
+
+  両方に `amphetamine_PowerProtect` と `!authenticate` が表示されることを確認する。
+
+- [ ] トリガーの時間内に蓋を閉じて電源を抜き差しし、蓋を開けてから次のコマンドでテスト中のスリープ記録がないか確認する。
+
+  ```sh
+  pmset -g log | grep 'Entering Sleep' | tail -10
+  ```
+
 ### Finder
 
 - [ ] よく使う項目にホームディレクトリなどを追加する
