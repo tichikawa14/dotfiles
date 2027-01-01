@@ -2,6 +2,7 @@ min_version = "2026.8.2"
 
 [bootstrap.packages]
 "brew:awscli" = "latest"
+"brew:aws-vault" = "latest"
 "brew:direnv" = "latest"
 "brew:eza" = "latest"
 "brew:figlet" = "latest"
