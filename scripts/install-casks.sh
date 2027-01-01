@@ -10,6 +10,7 @@ fi
 # miseはHomebrewが導入した既存caskを引き継げないため、Homebrewへ委譲する。
 casks=(
   arc
+  ardia
   brave-browser
   claude
   cleanshot
@@ -28,6 +29,7 @@ casks=(
   notion
   orbstack
   raycast
+  session-manager-plugin
   slack
   snapzy
   spotify
